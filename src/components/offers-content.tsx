@@ -1,5 +1,17 @@
-"use client";
-import { useRouter } from "next/navigation";
+import { Suspense } from "react";
+import { getCurrentOffers, type PublicOffer } from "@/lib/offers";
 import { OffersSection } from "./offers-section";
-import { bookingUrl } from "@/lib/navigation";
-export function OffersContent() { const router = useRouter(); return <OffersSection lang="en" onClaimOffer={offer => router.push(bookingUrl({ inquiry: "offer", offer }))}/>; }
+
+async function CurrentOffers() {
+  let offers: PublicOffer[];
+  try {
+    offers = await getCurrentOffers();
+  } catch {
+    return <OffersSection offers={[]} state="error"/>;
+  }
+  return <OffersSection offers={offers} state="ready"/>;
+}
+
+export function OffersContent() {
+  return <Suspense fallback={<OffersSection offers={[]} state="loading"/>}><CurrentOffers/></Suspense>;
+}

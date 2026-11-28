@@ -35,7 +35,7 @@ export function LoginForm({ stories }: { stories: boolean }) {
   }
 
   return <form className={styles.loginForm} onSubmit={submit}>
-    <label>Username<input name="username" autoComplete="username" defaultValue="admin" maxLength={64} required/></label>
+    <label>Username or email<input name="username" autoComplete="username" autoCapitalize="none" defaultValue="admin" maxLength={254} required/></label>
     <label>Password<input name="password" type="password" autoComplete="current-password" maxLength={128} required/></label>
     {message && <p className={styles.error} role="alert">{message}</p>}
     <button className={styles.primary} disabled={busy} type="submit">{busy ? "Signing in…" : "Sign in"}<ArrowRight size={16} aria-hidden="true"/></button>

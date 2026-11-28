@@ -18,7 +18,7 @@ npm run dev
 
 ## Create or rotate an administrator
 
-Set `ADMIN_SEED_USERNAME` and `ADMIN_SEED_PASSWORD` in the local shell or `.env`. Use a unique password from 12 to 128 characters. `ADMIN_SEED_NAME` is optional and controls the display name.
+Set `ADMIN_SEED_USERNAME` and `ADMIN_SEED_PASSWORD` in the local shell or `.env`. The username can be a short login name or an email address. Use a unique password from 12 to 128 characters. `ADMIN_SEED_NAME` is optional and controls the display name.
 
 ```powershell
 npm run db:seed-admin

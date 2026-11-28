@@ -1,41 +1,10 @@
-"use client";
+import Link from "next/link";
 import { Copy } from "@/components/site-language";
+import { bookingUrl } from "@/lib/navigation";
+import type { PublicOffer } from "@/lib/offers";
+import { ArrowRight, Clock } from "lucide-react";
 
-import React, { useState, useEffect } from "react";
-import { translations, Language } from "@/lib/translations";
-import { Sparkles, Tag, ArrowRight, ShieldCheck, Gift, Clock, Check } from "lucide-react";
-
-interface OffersSectionProps {
-  lang: Language;
-  onClaimOffer: (offerTitle: string) => void;
-}
-
-interface OfferItem {
-  id: string;
-  title: string;
-  badge: string;
-  discount: string;
-  validTill: string;
-  description: string;
-  terms?: string;
-  isActive: boolean;
-}
-
-export function OffersSection({ lang, onClaimOffer }: OffersSectionProps) {
-  const t = translations[lang];
-
-  const [offers, setOffers] = useState<OfferItem[]>([]);
-  const [state, setState] = useState("loading");
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch("/api/offers", { signal: controller.signal })
-      .then(async res => { if (!res.ok) throw new Error(); return res.json(); })
-      .then(data => { setOffers(data.offers || []); setState("ready"); })
-      .catch(() => { if (!controller.signal.aborted) setState("error"); });
-    return () => controller.abort();
-  }, []);
-
+export function OffersSection({ offers, state }: { offers: PublicOffer[]; state: "loading" | "ready" | "error" }) {
   return (
     <section id="offers" className="py-20 md:py-28 bg-white text-neutral-900 border-t border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -58,9 +27,7 @@ export function OffersSection({ lang, onClaimOffer }: OffersSectionProps) {
         <p className="text-center text-xs text-neutral-500 mb-8"><Copy>{"No online payment is collected."}</Copy>{" "}<a href="/offer-terms" className="underline"><Copy>{"Offer information"}</Copy></a> · <a href="/booking-terms" className="underline"><Copy>{"Reservation enquiries"}</Copy></a></p>
         {/* Offers Cards Grid - Premium Minimalist Layout */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {offers
-            .filter((o) => o.isActive)
-            .map((offer, index) => (
+          {offers.map((offer, index) => (
               <div
                 key={offer.id}
                 className={`rounded-2xl p-6 sm:p-8 border transition-all duration-300 flex flex-col justify-between group ${
@@ -125,8 +92,9 @@ export function OffersSection({ lang, onClaimOffer }: OffersSectionProps) {
                     </p>
                   )}
 
-                  <button
-                    onClick={() => onClaimOffer(offer.title)}
+                  <Link
+                    href={bookingUrl({ inquiry: "offer", offer: offer.title })}
+                    prefetch={false}
                     className={`w-full py-3 px-4 rounded-full font-semibold text-xs transition-all duration-200 active:scale-95 shadow-sm flex items-center justify-center space-x-1.5 ${
                       index === 0
                         ? "bg-white hover:bg-neutral-100 text-neutral-950"
@@ -135,7 +103,7 @@ export function OffersSection({ lang, onClaimOffer }: OffersSectionProps) {
                   >
                     <span><Copy>{"Enquire About Offer"}</Copy></span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  </Link>
                 </div>
               </div>
             ))}

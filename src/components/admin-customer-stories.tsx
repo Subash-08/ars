@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowUp, ExternalLink, ImageOff, Images, Plus, RefreshCw } from "lucide-react";
 import type { CustomerStory, StoryKind } from "@/lib/story-types";
@@ -11,56 +11,22 @@ const button = "inline-flex min-h-10 items-center justify-center gap-2 rounded-x
 const primary = "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-900 disabled:opacity-40";
 const sections = { delivery: "Delivery stories", testimonial: "Testimonials" };
 
-function imageSource(path: string, version: number) {
-  return path + (path.includes("?") ? "&" : "?") + "v=" + version;
-}
-
-export function AdminCustomerStories() {
+export function AdminCustomerStories({ stories }: { stories: CustomerStory[] | null }) {
   const router = useRouter();
-  const [stories, setStories] = useState<CustomerStory[]>([]);
   const [kind, setKind] = useState<StoryKind>("delivery");
   const [editor, setEditor] = useState<CustomerStory | "new" | null>(null);
   const [preview, setPreview] = useState("");
   const [removal, setRemoval] = useState<CustomerStory | null>(null);
-  const [listStatus, setListStatus] = useState<"loading" | "ready" | "error" | "reauth">("loading");
+  const [reauth, setReauth] = useState(false);
+  const [refreshing, startRefresh] = useTransition();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [imageVersion, setImageVersion] = useState(0);
   const editorHeading = useRef<HTMLHeadingElement>(null);
   const deleteConfirmation = useRef<HTMLDivElement>(null);
-  const canEdit = listStatus === "ready" && !saving;
-
-  const returnToSignIn = useCallback(() => {
-    setListStatus("reauth");
-    router.replace("/admin/login?section=stories&expired=1");
-  }, [router]);
-
-  const load = useCallback(async (signal?: AbortSignal) => {
-    setListStatus("loading");
-    try {
-      const response = await fetch(api, { cache: "no-store", signal });
-      if (signal?.aborted) return;
-      if (response.status === 401) {
-        returnToSignIn();
-        return;
-      }
-      if (!response.ok) throw new Error();
-      const data = await response.json();
-      if (signal?.aborted) return;
-      setStories(data.stories);
-      setImageVersion(version => version + 1);
-      setListStatus("ready");
-    } catch {
-      if (!signal?.aborted) setListStatus("error");
-    }
-  }, [returnToSignIn]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    void load(controller.signal);
-    return () => controller.abort();
-  }, [load]);
+  const listStatus = reauth ? "reauth" : stories ? "ready" : "error";
+  const canEdit = listStatus === "ready" && !saving && !refreshing;
+  const refresh = () => startRefresh(() => router.refresh());
 
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
   useEffect(() => { if (editor) editorHeading.current?.focus(); }, [editor]);
@@ -76,7 +42,8 @@ export function AdminCustomerStories() {
         method, body, headers: method === "PATCH" ? { "Content-Type": "application/json" } : undefined,
       });
       if (response.status === 401) {
-        returnToSignIn();
+        setReauth(true);
+        router.replace("/admin/login?section=stories&expired=1");
         return;
       }
       if (!response.ok) {
@@ -87,7 +54,7 @@ export function AdminCustomerStories() {
       setRemoval(null);
       setPreview("");
       setNotice(method === "DELETE" ? "Story deleted." : "Changes saved.");
-      await load();
+      refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "The change could not be saved.");
     } finally {
@@ -102,9 +69,9 @@ export function AdminCustomerStories() {
     setPreview("");
   }
 
-  const rows = stories.filter(story => story.kind === kind);
+  const rows = stories?.filter(story => story.kind === kind) ?? [];
   const existing = typeof editor === "object" ? editor : null;
-  const currentImage = existing?.imageUrl ? imageSource(existing.imageUrl, imageVersion) : "";
+  const currentImage = existing?.imageUrl;
 
   return (
     <section aria-labelledby="story-manager-title" className="space-y-5 text-[#14251e]">
@@ -130,20 +97,20 @@ export function AdminCustomerStories() {
               className={button + " aria-pressed:border-emerald-400/70 aria-pressed:bg-emerald-400/10 aria-pressed:text-emerald-900"}
               onClick={() => { setKind(tab); chooseEditor(null); setNotice(""); }}>
               {sections[tab]}
-              {listStatus === "ready" && <span className="rounded-full bg-emerald-50 px-2 text-xs">{stories.filter(story => story.kind === tab).length}</span>}
+              {stories && !reauth && <span className="rounded-full bg-emerald-50 px-2 text-xs">{stories.filter(story => story.kind === tab).length}</span>}
             </button>
           ))}
         </div>
-        {listStatus === "ready" && <button type="button" className={button} disabled={saving} onClick={() => void load()}>
+        {listStatus === "ready" && <button type="button" className={button} disabled={saving || refreshing} onClick={refresh}>
           <RefreshCw size={14} aria-hidden="true"/> Refresh stories
         </button>}
       </div>
 
       {listStatus === "reauth" && <p role="status" className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-900">Your session expired. Taking you to sign in.</p>}
-      {listStatus === "loading" && <p role="status" className="rounded-xl border border-[#dce5df] bg-white p-4 text-sm text-slate-700">Loading customer stories…</p>}
+      {refreshing && <p role="status" className="rounded-xl border border-[#dce5df] bg-white p-4 text-sm text-slate-700">Refreshing customer stories…</p>}
       {listStatus === "error" && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/30 bg-rose-400/10 p-4 text-sm text-rose-900">
         <p>Customer stories could not be loaded.</p>
-        <button type="button" className={button} onClick={() => void load()}>Try again</button>
+        <button type="button" className={button} disabled={refreshing} onClick={refresh}>Try again</button>
       </div>}
       {error && listStatus === "ready" && <p role="alert" className="rounded-xl border border-rose-400/30 bg-rose-400/10 p-4 text-sm text-rose-900">{error}</p>}
       {notice && <p role="status" className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-3 text-sm text-emerald-900">{notice}</p>}
@@ -220,7 +187,7 @@ export function AdminCustomerStories() {
             <li key={story.id} className="min-w-0 rounded-2xl border border-[#dce5df] bg-white p-4">
               <div className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-4">
                 {story.imageUrl
-                  ? <img src={imageSource(story.imageUrl, imageVersion)} alt="" loading="lazy" className="h-24 w-full rounded-xl object-cover"/>
+                  ? <img src={story.imageUrl} alt="" loading="lazy" className="h-24 w-full rounded-xl object-cover"/>
                   : <span className="grid h-24 place-items-center rounded-xl bg-slate-50 text-slate-600"><ImageOff size={22} aria-label="No photo"/></span>}
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">

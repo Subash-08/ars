@@ -4,6 +4,7 @@ import { Activity, BadgePercent, Bike, ChevronRight, FolderOpen, ImageIcon, Imag
 import { Suspense } from "react";
 import { currentAdmin } from "@/auth";
 import { records } from "@/lib/mongo";
+import { listStories } from "@/lib/customer-stories";
 import { AdminCustomerStories } from "@/components/admin-customer-stories";
 import { ContentTable, LeadTable, SignOut } from "../admin-controls";
 import type { AdminContentItem, AdminLead, ContentSection } from "../admin-types";
@@ -22,7 +23,10 @@ const sections = [
 type Section = (typeof sections)[number]["id"];
 
 async function WorkspaceContent({ section }: { section: Section }) {
-  if (section === "stories") return <AdminCustomerStories/>;
+  if (section === "stories") {
+    const stories = await listStories(true).catch(() => null);
+    return <AdminCustomerStories stories={stories}/>;
+  }
   try {
     if (section === "leads") {
       const entries = await (await records("leads")).find().sort({ createdAt: -1, _id: -1 }).toArray();

@@ -1,9 +1,10 @@
 const { randomBytes, randomUUID, scryptSync } = require("node:crypto");
 const { z } = require("zod");
 const { connectDatabase, ensureIndexes } = require("./database.cjs");
+const { adminUsername } = require("../src/lib/admin-credentials.cjs");
 
 const schema = z.object({
-  ADMIN_SEED_USERNAME: z.string().trim().toLowerCase().regex(/^[a-z0-9._-]{1,64}$/),
+  ADMIN_SEED_USERNAME: adminUsername,
   ADMIN_SEED_NAME: z.string().trim().min(1).max(100).default("ARS Motors Admin"),
   ADMIN_SEED_PASSWORD: z.string().min(12).max(128),
 });
@@ -19,7 +20,14 @@ async function main() {
         ADMIN_SEED_PASSWORD: process.env.ADMIN_SEED_PASSWORD || process.env.ADMIN_PASSWORD,
       }),
     });
-    if (!parsed.success) throw new Error("Set ADMIN_SEED_USERNAME and ADMIN_SEED_PASSWORD (12 to 128 characters).");
+    if (!parsed.success) {
+      const messages = {
+        ADMIN_SEED_USERNAME: "Set ADMIN_SEED_USERNAME to an email address or a username with 1 to 64 letters, numbers, dots, underscores, or hyphens.",
+        ADMIN_SEED_NAME: "Set ADMIN_SEED_NAME to a name with 1 to 100 characters, or omit it.",
+        ADMIN_SEED_PASSWORD: "Set ADMIN_SEED_PASSWORD to a password with 12 to 128 characters.",
+      };
+      throw new Error([...new Set(parsed.error.issues.map(issue => messages[issue.path[0]]))].join("\n"));
+    }
     const { ADMIN_SEED_USERNAME: username, ADMIN_SEED_NAME: name, ADMIN_SEED_PASSWORD: password } = parsed.data;
     await ensureIndexes(db);
     const users = db.collection("users");

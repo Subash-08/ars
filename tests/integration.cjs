@@ -10,7 +10,7 @@ const { loadEnvConfig } = require("@next/env");
 loadEnvConfig(process.cwd());
 const token = randomBytes(8).toString("hex");
 const dbName = "ars_qa_" + token;
-const username = "qa-" + token;
+const username = "qa-" + token + "@example.com";
 const password = randomBytes(24).toString("hex");
 const dist = process.env.NEXT_DIST_DIR || ".next-build";
 const origin = "http://localhost:3100";
@@ -154,6 +154,11 @@ async function main() {
     const offers = await (await expect("/api/offers", 200)).json();
     assert.equal(offers.offers[0].title, "QA offer");
     assert.equal(offers.offers[0].updatedBy, undefined);
+    for (const page of ["/", "/finance-offers"]) {
+      const html = await (await expect(page, 200)).text();
+      assert.match(html, /QA benefit/);
+      assert.match(html, /\/book-test-ride\?inquiry=offer(?:&amp;|&)offer=QA\+offer/);
+    }
     await mutate("/api/admin/banners", 201, "POST", { headline: "QA banner", subheadline: "QA only",
       ctaText: "Book a test ride", ctaLink: "/book-test-ride", image: product.image, isActive: true, order: 0 });
     assert.match(await (await expect("/", 200)).text(), /QA banner/);
@@ -179,6 +184,8 @@ async function main() {
       await mutate("/api/admin/customer-stories", 200, "PATCH", { id: story._id, isActive: true });
       await expect(photo, 307);
       assert.match(await (await expect("/", 200)).text(), /QA Story/);
+      const dashboard = await (await expect("/admin?section=stories", 200, { auth: true })).text();
+      assert.match(dashboard, /QA Story/);
     } finally {
       await mutate("/api/admin/customer-stories?id=" + story._id, 200, "DELETE");
     }

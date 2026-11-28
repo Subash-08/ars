@@ -8,6 +8,7 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { z } from "zod";
 import authConfig from "./auth.config";
+import { adminUsername } from "./lib/admin-credentials.cjs";
 import { databaseName, mongoClient, mongoDb } from "./lib/mongo";
 
 type Admin = {
@@ -17,7 +18,7 @@ type Admin = {
 
 const deriveKey = promisify(scrypt);
 const credentials = z.object({
-  username: z.string().trim().toLowerCase().regex(/^[a-z0-9._-]{1,64}$/),
+  username: adminUsername,
   password: z.string().min(1).max(128),
 });
 
@@ -48,7 +49,6 @@ function adminUsers(db: Awaited<ReturnType<typeof mongoDb>>): Collection<Admin> 
 
 export const { auth, handlers } = NextAuth({
   ...authConfig,
-  trustHost: true,
   adapter: MongoDBAdapter(mongoClient, {
     get databaseName() { return databaseName(); },
   }),
