@@ -61,12 +61,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const language = siteLanguage(cookies().get(languageCookie)?.value);
+  const language = siteLanguage((await cookies()).get(languageCookie)?.value);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "AutoDealer",

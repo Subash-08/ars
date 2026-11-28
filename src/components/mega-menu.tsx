@@ -4,8 +4,28 @@ import { Copy, useCopy } from "@/components/site-language";
 
 import React from "react";
 import { Dialog } from "./dialog";
-import { translations, Language } from "@/lib/translations";
-import { X, ChevronRight, MapPin, Zap, ExternalLink, ShieldCheck, Phone, Sparkles } from "lucide-react";
+import Link from "next/link";
+import type { Language } from "@/lib/translations";
+import { X } from "lucide-react";
+
+const menuGroups = [
+  ["Explore vehicles", [
+    ["Explore All Models", "/e-luna"], ["Compare Specifications", "/e-luna#specs-matrix"],
+    ["Book a Test Ride", "/book-test-ride"], ["Locate Showrooms", "/showrooms"],
+  ]],
+  ["Customer support", [
+    ["Service Enquiries", "/ownership#service"], ["Warranty & Support", "/ownership#warranty"],
+    ["Home Charging Guide", "/ownership#charging-guide"], ["Ownership FAQs", "/ownership#faq-section"],
+  ]],
+  ["Tools & services", [
+    ["EMI Calculator", "/finance-offers#emi-calculator"], ["Fuel Savings Calculator", "/finance-offers#savings-calculator"],
+    ["Exchange Valuation", "/finance-offers#exchange-estimator"], ["Finance Enquiries", "/book-test-ride?inquiry=finance"],
+  ]],
+  ["About ARS Motors", [
+    ["About Us", "/about"], ["Salem Showrooms", "/showrooms"], ["Exclusive Offers", "/finance-offers#offers"],
+    ["Contact Us", "/book-test-ride?inquiry=enquiry"],
+  ]],
+] as const;
 
 interface MegaMenuProps {
   lang: Language;
@@ -14,9 +34,8 @@ interface MegaMenuProps {
   onNavigate: (sectionId: string) => void;
 }
 
-export function MegaMenu({ lang, isOpen, onClose, onNavigate }: MegaMenuProps) {
+export function MegaMenu({ isOpen, onClose, onNavigate }: MegaMenuProps) {
   const translate = useCopy();
-  const t = translations[lang];
 
   if (!isOpen) return null;
 
@@ -68,10 +87,6 @@ export function MegaMenu({ lang, isOpen, onClose, onNavigate }: MegaMenuProps) {
           </div>
 
           <div className="flex items-center space-x-4">
-            <div className="flex items-center space-x-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.1] text-slate-200">
-              <MapPin className="w-3.5 h-3.5 text-emerald-400" />
-              <span><Copy>{t.locationPill}</Copy></span>
-            </div>
 
             <button
               onClick={onClose}
@@ -83,233 +98,22 @@ export function MegaMenu({ lang, isOpen, onClose, onNavigate }: MegaMenuProps) {
           </div>
         </div>
 
-        {/* 4 Categorized Columns matching Screenshot 3 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-10">
-          {/* Column 1: Buy Electric Scooters */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
-              <Copy>{"Explore E-Luna"}</Copy>
-            </h4>
-            <ul className="space-y-3 text-sm font-semibold text-slate-200">
-              <li>
-                <button
-                  onClick={() => handleLinkClick("electric-family")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{t.exploreModels}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("showrooms")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{t.locateDealers}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("specs-matrix")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{t.compareModels}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("/book-test-ride?model=Kinetic%20E-Luna%20PRO%20X3")}
-                  className="hover:text-emerald-400 transition-colors flex items-center space-x-1 text-left"
-                >
-                  <span><Copy>{"Test Ride the PRO X3"}</Copy></span>
-                  <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-amber-500 text-black font-extrabold">
-                    <Copy>{"New"}</Copy>
-                  </span>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("/book-test-ride?model=E-Luna%20Commercial%20Cargo")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{"Test Ride Commercial Cargo"}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("/book-test-ride?model=E-Luna%20City%20Commuter")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{"Test Ride City Commuter"}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("/book-test-ride?inquiry=finance")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{"Finance Enquiries"}</Copy>
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 2: ARS Ecosystem */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
-              <Copy>{"Ownership & Charging"}</Copy>
-            </h4>
-            <ul className="space-y-3 text-sm font-semibold text-slate-200">
-              <li>
-                <button
-                  onClick={() => handleLinkClick("service")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{"Service Enquiries"}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("warranty")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{"Warranty Guidance"}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("charging-guide")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{"Home Charging Guide"}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("faq-section")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{"Ownership FAQs"}</Copy>
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Resources */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
-              <Copy>{t.resources}</Copy>
-            </h4>
-            <ul className="space-y-3 text-sm font-semibold text-slate-200">
-              <li>
-                <button
-                  onClick={() => handleLinkClick("savings-calculator")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{t.savingsCalcNav}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("emi-calculator")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{t.emiCalcNav}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("exchange-estimator")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{"Request an Exchange Valuation"}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("features")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{"Explore E-Luna features"}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("/#customer-stories")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{"Customer Delivery Stories"}</Copy>
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: More */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
-              <Copy>{"Salem Showrooms & Support"}</Copy>
-            </h4>
-            <ul className="space-y-3 text-sm font-semibold text-slate-200">
-              <li>
-                <button
-                  onClick={() => handleLinkClick("/showrooms#showrooms")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{"Showroom Hours & Directions"}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("/showrooms#seelanaickenpatti")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{t.seelanaickenpattiNav}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("/showrooms#madathur")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{t.madathurNav}</Copy>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("offers")}
-                  className="hover:text-emerald-400 transition-colors flex items-center space-x-1.5 text-left text-emerald-400 font-bold"
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span><Copy>{"Exclusive Salem Offers"}</Copy></span>
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleLinkClick("about-ars")}
-                  className="hover:text-emerald-400 transition-colors text-left"
-                >
-                  <Copy>{"About ARS Motors"}</Copy>
-                </button>
-              </li>
-              <li>
-                <a
-                  href="tel:9025380626"
-                  className="hover:text-emerald-400 transition-colors flex items-center space-x-1.5 text-left text-slate-200"
-                >
-                  <Phone className="w-3.5 h-3.5" />
-                  <span><Copy>{t.supportNav}</Copy></span>
-                </a>
-              </li>
-            </ul>
-
-            <div className="mt-8 pt-6 border-t border-white/[0.08]">
-              <span className="text-xs text-slate-400 flex items-center space-x-2 font-medium">
-                <span><Copy>{"🇮🇳 India (Tamil Nadu)"}</Copy></span>
-                <span>•</span>
-                <span className="text-emerald-400"><Copy>{"Salem Dealership"}</Copy></span>
-              </span>
+        <nav aria-label={translate("Site navigation")} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-10">
+          {menuGroups.map(([heading, items]) => (
+            <div key={heading}>
+              <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-slate-400"><Copy>{heading}</Copy></h4>
+              <ul className="space-y-3 text-sm font-semibold text-slate-200">
+                {items.map(([label, href]) => (
+                  <li key={label}>
+                    <Link href={href} onClick={onClose} className="inline-block py-1 hover:text-emerald-400 transition-colors">
+                      <Copy>{label}</Copy>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-        </div>
+          ))}
+        </nav>
 
         {/* Bottom Model Cards Showcase Row matching Screenshot 3 with REAL photo thumbnails */}
         <div className="pt-6 pb-2 border-t border-white/[0.08]">

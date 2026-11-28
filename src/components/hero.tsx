@@ -5,6 +5,7 @@ import { Copy } from "@/components/site-language";
 import React, { useState, useEffect } from "react";
 import { translations, Language } from "@/lib/translations";
 import { ArrowRight, ChevronRight, Zap, Shield, Sparkles } from "lucide-react";
+import type { CampaignBanner } from "@/lib/banners";
 
 interface HeroProps {
   lang: Language;
@@ -12,6 +13,8 @@ interface HeroProps {
   onExplore360: () => void;
   onLearnMore: (model?: string) => void;
   onCalculateSavings?: () => void;
+  banners?: CampaignBanner[];
+  onCampaign?: (href: string) => void;
 }
 
 export function Hero({
@@ -20,6 +23,8 @@ export function Hero({
   onExplore360,
   onLearnMore,
   onCalculateSavings,
+  banners,
+  onCampaign,
 }: HeroProps) {
   const t = translations[lang];
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -27,6 +32,20 @@ export function Hero({
   const [userPaused,setUserPaused]=useState(false);
 
   const slides = [
+    ...(banners ?? []).map(banner => ({
+      id: banner.id,
+      variantName: banner.headline,
+      pillBadge: banner.tag1 || "",
+      headlineLine1: banner.headline,
+      headlineLine2: banner.tag2 || "",
+      subhead: banner.subheadline,
+      image: banner.image,
+      specs: [],
+      primaryBtn: banner.ctaText,
+      primaryAction: () => onCampaign?.(banner.ctaLink),
+      secondaryBtn: "Explore Specifications",
+      secondaryAction: () => onLearnMore(),
+    })),
     // Variant 1: Kinetic E-Luna PRO X3 (Flagship Golden Studio Reference)
     {
       id: "pro-x3",
@@ -100,7 +119,7 @@ export function Hero({
     return () => clearInterval(timer);
   }, [slides.length,paused,userPaused]);
 
-  const slide = slides[currentSlide];
+  const slide = slides[currentSlide] ?? slides[0];
 
   return (
     <section onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocusCapture={()=>setPaused(true)} className="relative w-full h-[90vh] md:h-[94vh] min-h-[640px] max-h-[980px] overflow-hidden flex flex-col justify-between text-white select-none bg-neutral-950">

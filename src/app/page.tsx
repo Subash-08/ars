@@ -9,9 +9,10 @@ import { HomeHero, HomeBenefits, FinanceTeaser, LocalTeaser } from "@/components
 import { ProductCatalog } from "@/components/product-catalog";
 import { BookingCta } from "@/components/booking-cta";
 import { getCatalog } from "@/lib/catalog";
+import { publicBanners } from "@/lib/banners";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "ARS Motors Salem | Explore Kinetic E-Luna", alternates: { canonical: "/" } };
 export default async function HomePage() {
-  const [catalog, stories] = await Promise.all([getCatalog(), publicStories()]);
-  return <SiteShell><HomeHero/><ProductCatalog {...catalog} compact/><HomeBenefits/><HomeBikeTour/><FinanceTeaser/><OffersContent/><LocalTeaser/><CustomerSections stories={stories}/><HomeFaq/><BookingCta/></SiteShell>;
+  const [catalog, stories, banners] = await Promise.all([getCatalog(), publicStories(), publicBanners()]);
+  return <SiteShell><HomeHero banners={banners}/><ProductCatalog {...catalog} compact/><HomeBenefits/><HomeBikeTour/><FinanceTeaser/><OffersContent/><LocalTeaser/><CustomerSections stories={stories}/><HomeFaq/><BookingCta/></SiteShell>;
 }

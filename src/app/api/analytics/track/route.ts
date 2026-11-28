@@ -1,17 +1,27 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { z } from "zod";
 import { sameOrigin } from "@/lib/auth";
+import { records } from "@/lib/mongo";
 import { readJson, rateLimit } from "@/lib/request";
-export async function POST(req: Request) { if (!sameOrigin(req))
-    return NextResponse.json({ success: false }, { status: 403 }); if (rateLimit("analytics-global", 300, 60000))
-    return NextResponse.json({ success: false }, { status: 429 }); try {
-    const body = await readJson(req);
-    if (body.consent !== true)
-        return NextResponse.json({ success: false }, { status: 400 });
-    const value = (key: string, max = 500) => typeof body[key] === "string" ? (body[key] as string).slice(0, max) : null;
-    await prisma.pageView.create({ data: { path: value("path") || "/", referrer: value("referrer"), userAgent: value("userAgent"), deviceType: value("deviceType", 30), utmSource: value("utmSource", 200), utmCampaign: value("utmCampaign", 200) } });
+
+const input = z.object({
+  consent: z.literal(true), path: z.string().max(500).startsWith("/").default("/"),
+  referrer: z.string().max(500).nullable().optional(), userAgent: z.string().max(500).nullable().optional(),
+  deviceType: z.string().max(30).nullable().optional(), utmSource: z.string().max(200).nullable().optional(),
+  utmCampaign: z.string().max(200).nullable().optional(),
+});
+
+export async function POST(req: Request) {
+  if (!sameOrigin(req)) return NextResponse.json({ success: false }, { status: 403 });
+  if (rateLimit("analytics-global", 300, 60_000)) return NextResponse.json({ success: false }, { status: 429 });
+  const parsed = input.safeParse(await readJson(req).catch(() => null));
+  if (!parsed.success) return NextResponse.json({ success: false }, { status: 400 });
+  try {
+    const { consent, ...view } = parsed.data;
+    await (await records("pageViews")).insertOne({ ...view, _id: randomUUID(), createdAt: new Date() });
     return NextResponse.json({ success: true });
-}
-catch {
+  } catch {
     return NextResponse.json({ success: false }, { status: 503 });
-} }
+  }
+}

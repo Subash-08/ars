@@ -6,9 +6,9 @@ import { ArrowDown, ArrowUp, ExternalLink, ImageOff, Images, Plus, RefreshCw } f
 import type { CustomerStory, StoryKind } from "@/lib/story-types";
 
 const api = "/api/admin/customer-stories";
-const field = "mt-1.5 w-full rounded-xl border border-slate-600 bg-[#0d121b] p-2.5 text-slate-100 focus:border-emerald-400";
-const button = "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-white/15 px-3 py-2 text-sm font-semibold hover:bg-white/10 disabled:opacity-40";
-const primary = "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-2 text-sm font-bold text-[#071a12] hover:bg-emerald-300 disabled:opacity-40";
+const field = "mt-1.5 w-full rounded-xl border border-[#bacdc1] bg-slate-50 p-2.5 text-[#14251e] focus:border-emerald-400";
+const button = "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#dce5df] px-3 py-2 text-sm font-semibold hover:bg-emerald-50 disabled:opacity-40";
+const primary = "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-900 disabled:opacity-40";
 const sections = { delivery: "Delivery stories", testimonial: "Testimonials" };
 
 function imageSource(path: string, version: number) {
@@ -107,11 +107,11 @@ export function AdminCustomerStories() {
   const currentImage = existing?.imageUrl ? imageSource(existing.imageUrl, imageVersion) : "";
 
   return (
-    <section aria-labelledby="story-manager-title" className="space-y-5 text-slate-100">
-      <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#141a25] p-5 sm:p-6">
+    <section aria-labelledby="story-manager-title" className="space-y-5 text-[#14251e]">
+      <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#dce5df] bg-white p-5 sm:p-6">
         <div>
           <h2 id="story-manager-title" className="text-xl font-bold">Manage homepage stories</h2>
-          <p className="mt-1 max-w-lg text-sm text-slate-300">Choose which delivery photos and testimonials appear on the homepage, and set their order.</p>
+          <p className="mt-1 max-w-lg text-sm text-slate-700">Choose which delivery photos and testimonials appear on the homepage, and set their order.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <a href="/#customer-stories" target="_blank" rel="noopener noreferrer" className={button}>
@@ -123,14 +123,14 @@ export function AdminCustomerStories() {
         </div>
       </header>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dce5df] pb-3">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Story section">
           {(["delivery", "testimonial"] as const).map(tab => (
             <button key={tab} type="button" aria-pressed={kind === tab} disabled={saving}
-              className={button + " aria-pressed:border-emerald-400/70 aria-pressed:bg-emerald-400/10 aria-pressed:text-emerald-200"}
+              className={button + " aria-pressed:border-emerald-400/70 aria-pressed:bg-emerald-400/10 aria-pressed:text-emerald-900"}
               onClick={() => { setKind(tab); chooseEditor(null); setNotice(""); }}>
               {sections[tab]}
-              {listStatus === "ready" && <span className="rounded-full bg-white/10 px-2 text-xs">{stories.filter(story => story.kind === tab).length}</span>}
+              {listStatus === "ready" && <span className="rounded-full bg-emerald-50 px-2 text-xs">{stories.filter(story => story.kind === tab).length}</span>}
             </button>
           ))}
         </div>
@@ -139,17 +139,17 @@ export function AdminCustomerStories() {
         </button>}
       </div>
 
-      {listStatus === "reauth" && <p role="status" className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-100">Your session expired. Taking you to sign in.</p>}
-      {listStatus === "loading" && <p role="status" className="rounded-xl border border-white/10 bg-[#141a25] p-4 text-sm text-slate-300">Loading customer stories…</p>}
-      {listStatus === "error" && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/30 bg-rose-400/10 p-4 text-sm text-rose-100">
+      {listStatus === "reauth" && <p role="status" className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-900">Your session expired. Taking you to sign in.</p>}
+      {listStatus === "loading" && <p role="status" className="rounded-xl border border-[#dce5df] bg-white p-4 text-sm text-slate-700">Loading customer stories…</p>}
+      {listStatus === "error" && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/30 bg-rose-400/10 p-4 text-sm text-rose-900">
         <p>Customer stories could not be loaded.</p>
         <button type="button" className={button} onClick={() => void load()}>Try again</button>
       </div>}
-      {error && listStatus === "ready" && <p role="alert" className="rounded-xl border border-rose-400/30 bg-rose-400/10 p-4 text-sm text-rose-100">{error}</p>}
-      {notice && <p role="status" className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-3 text-sm text-emerald-100">{notice}</p>}
+      {error && listStatus === "ready" && <p role="alert" className="rounded-xl border border-rose-400/30 bg-rose-400/10 p-4 text-sm text-rose-900">{error}</p>}
+      {notice && <p role="status" className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-3 text-sm text-emerald-900">{notice}</p>}
 
       {editor && listStatus === "ready" && (
-        <form key={existing?.id ?? "new"} className="rounded-2xl border border-emerald-400/30 bg-[#141a25] p-5 sm:p-6"
+        <form key={existing?.id ?? "new"} className="rounded-2xl border border-emerald-400/30 bg-white p-5 sm:p-6"
           onSubmit={event => {
             event.preventDefault();
             const data = new FormData(event.currentTarget);
@@ -158,7 +158,7 @@ export function AdminCustomerStories() {
           }}>
           <h3 ref={editorHeading} tabIndex={-1} className="scroll-mt-24 text-lg font-bold">{existing ? "Edit story" : "New story"}</h3>
           {existing && <input type="hidden" name="id" value={existing.id}/>}
-          {existing?.isDemo && <p className="mt-2 text-sm text-amber-200">This sample keeps its demo label. Add a new story for a real customer.</p>}
+          {existing?.isDemo && <p className="mt-2 text-sm text-amber-900">This sample keeps its demo label. Add a new story for a real customer.</p>}
           <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_13rem]">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-sm">Customer name<input name="customerName" className={field} required maxLength={100} defaultValue={existing?.customerName}/></label>
@@ -179,17 +179,17 @@ export function AdminCustomerStories() {
                     setError("");
                     setPreview(file ? URL.createObjectURL(file) : "");
                   }}/>
-                <span id="admin-story-image-format" className="mt-1 block text-xs text-slate-400">JPEG, PNG or WebP · up to 3 MB</span>
+                <span id="admin-story-image-format" className="mt-1 block text-xs text-slate-600">JPEG, PNG or WebP · up to 3 MB</span>
               </label>
               <label className="text-sm sm:col-span-2">Quote or delivery caption<textarea name="testimonial" className={field} required maxLength={220} rows={3} defaultValue={existing?.testimonial}/></label>
             </div>
-            <div className="grid min-h-28 place-items-center overflow-hidden rounded-xl border border-white/10 bg-[#0d121b] text-sm text-slate-400">
+            <div className="grid min-h-28 place-items-center overflow-hidden rounded-xl border border-[#dce5df] bg-slate-50 text-sm text-slate-600">
               {preview || currentImage ? <img src={preview || currentImage} alt="Story photo preview" className="max-h-64 w-full object-contain"/>
                 : <span className="flex items-center gap-2 p-4"><ImageOff size={17} aria-hidden="true"/> Photo preview</span>}
             </div>
           </div>
           <label className="mt-4 flex items-center gap-2 text-sm"><input type="checkbox" name="isActive" defaultChecked={existing?.isActive}/> Publish on homepage</label>
-          <p className="mt-2 text-xs text-slate-400">Publish approved customer photos and quotes.</p>
+          <p className="mt-2 text-xs text-slate-600">Publish approved customer photos and quotes.</p>
           <div className="mt-5 flex gap-2">
             <button type="submit" className={primary} disabled={!canEdit}>{saving ? "Saving…" : "Save story"}</button>
             <button type="button" className={button} disabled={saving} onClick={() => chooseEditor(null)}>Cancel</button>
@@ -201,43 +201,43 @@ export function AdminCustomerStories() {
         <div ref={deleteConfirmation} tabIndex={-1} role="group" aria-label="Confirm story deletion" className="scroll-mt-24 rounded-xl border border-rose-400/30 bg-rose-400/10 p-4">
           <p className="text-sm">Delete the story for {removal.customerName} and its uploaded photo?</p>
           <div className="mt-3 flex gap-2">
-            <button type="button" className={button + " text-rose-200"} disabled={!canEdit} onClick={() => void mutate("DELETE", undefined, "?id=" + encodeURIComponent(removal.id))}>Delete story</button>
+            <button type="button" className={button + " text-rose-800"} disabled={!canEdit} onClick={() => void mutate("DELETE", undefined, "?id=" + encodeURIComponent(removal.id))}>Delete story</button>
             <button type="button" className={button} disabled={saving} onClick={() => setRemoval(null)}>Cancel</button>
           </div>
         </div>
       )}
 
       {listStatus === "ready" && rows.length === 0 && (
-        <div className="grid justify-items-center gap-3 rounded-2xl border border-dashed border-white/20 p-8 text-center">
-          <Images size={26} aria-hidden="true" className="text-emerald-300"/>
-          <p className="text-sm text-slate-300">{kind === "delivery" ? "No delivery stories yet." : "No testimonials yet."}</p>
+        <div className="grid justify-items-center gap-3 rounded-2xl border border-dashed border-[#bacec0] p-8 text-center">
+          <Images size={26} aria-hidden="true" className="text-emerald-800"/>
+          <p className="text-sm text-slate-700">{kind === "delivery" ? "No delivery stories yet." : "No testimonials yet."}</p>
           <button type="button" className={button} onClick={() => chooseEditor("new")} disabled={!canEdit}>Add the first story</button>
         </div>
       )}
       {listStatus === "ready" && rows.length > 0 && (
         <ul className="grid gap-3 xl:grid-cols-2" aria-label={sections[kind]}>
           {rows.map((story, index) => (
-            <li key={story.id} className="min-w-0 rounded-2xl border border-white/10 bg-[#141a25] p-4">
+            <li key={story.id} className="min-w-0 rounded-2xl border border-[#dce5df] bg-white p-4">
               <div className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-4">
                 {story.imageUrl
                   ? <img src={imageSource(story.imageUrl, imageVersion)} alt="" loading="lazy" className="h-24 w-full rounded-xl object-cover"/>
-                  : <span className="grid h-24 place-items-center rounded-xl bg-[#0d121b] text-slate-400"><ImageOff size={22} aria-label="No photo"/></span>}
+                  : <span className="grid h-24 place-items-center rounded-xl bg-slate-50 text-slate-600"><ImageOff size={22} aria-label="No photo"/></span>}
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-bold">{story.customerName}</h3>
-                    <span className={"rounded-full px-2 py-0.5 text-xs font-semibold " + (story.isActive ? "bg-emerald-400/15 text-emerald-200" : "bg-white/10 text-slate-300")}>{story.isActive ? "Published" : "Hidden"}</span>
-                    {story.isDemo && <span className="rounded-full bg-amber-300/15 px-2 py-0.5 text-xs text-amber-200">Demo</span>}
+                    <span className={"rounded-full px-2 py-0.5 text-xs font-semibold " + (story.isActive ? "bg-emerald-400/15 text-emerald-900" : "bg-emerald-50 text-slate-700")}>{story.isActive ? "Published" : "Hidden"}</span>
+                    {story.isDemo && <span className="rounded-full bg-amber-300/15 px-2 py-0.5 text-xs text-amber-900">Demo</span>}
                   </div>
-                  <p className="mt-1 text-xs text-slate-400">{story.location}</p>
-                  <p className="mt-2 line-clamp-2 text-sm text-slate-300">{story.testimonial}</p>
+                  <p className="mt-1 text-xs text-slate-600">{story.location}</p>
+                  <p className="mt-2 line-clamp-2 text-sm text-slate-700">{story.testimonial}</p>
                 </div>
               </div>
-              <div className="mt-4 flex flex-wrap gap-2 border-t border-white/10 pt-3">
+              <div className="mt-4 flex flex-wrap gap-2 border-t border-[#dce5df] pt-3">
                 <button type="button" className={button} disabled={!canEdit} onClick={() => chooseEditor(story)}>Edit</button>
                 <button type="button" className={button} disabled={!canEdit} onClick={() => void mutate("PATCH", JSON.stringify({ id: story.id, isActive: !story.isActive }))}>{story.isActive ? "Hide" : "Publish"}</button>
                 <button type="button" aria-label={"Move " + story.customerName + " up"} disabled={!canEdit || index === 0} className={button} onClick={() => void mutate("PATCH", JSON.stringify({ id: story.id, move: -1 }))}><ArrowUp size={16} aria-hidden="true"/></button>
                 <button type="button" aria-label={"Move " + story.customerName + " down"} disabled={!canEdit || index === rows.length - 1} className={button} onClick={() => void mutate("PATCH", JSON.stringify({ id: story.id, move: 1 }))}><ArrowDown size={16} aria-hidden="true"/></button>
-                <button type="button" className={button + " text-rose-200"} disabled={!canEdit}
+                <button type="button" className={button + " text-rose-800"} disabled={!canEdit}
                   onClick={() => { chooseEditor(null); setRemoval(story); }}>Delete…</button>
               </div>
             </li>

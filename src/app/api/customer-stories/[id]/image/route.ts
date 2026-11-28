@@ -1,24 +1,22 @@
-import { requireAdmin } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { NextResponse } from "next/server";
+import { currentAdmin } from "@/auth";
+import { recordId } from "@/lib/admin-schemas";
+import { records } from "@/lib/mongo";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(req: Request, { params }: { params: { id: string } }) {
-  const allowDraft = requireAdmin(req) === null;
+export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const id = recordId.safeParse((await params).id);
+  if (!id.success) return new NextResponse(null, { status: 404 });
   try {
-    const [story] = await prisma.$queryRaw<{ image: Uint8Array; imageType: string }[]>`
-      SELECT image, imageType FROM CustomerStory
-      WHERE id = ${params.id} AND image IS NOT NULL AND (isActive = true OR ${allowDraft})
-    `;
-    if (!story || !["image/jpeg", "image/png", "image/webp"].includes(story.imageType)) {
-      return new Response(null, { status: 404 });
+    const story = await (await records("customerStories")).findOne({ _id: id.data });
+    const url = story?.media?.url || story?.imagePath;
+    if (!url || !story || (!story.isActive && !await currentAdmin())) return new NextResponse(null, { status: 404 });
+    if (!url.startsWith("https://res.cloudinary.com/") && !/^\/assets\/(?!.*\.\.)[a-zA-Z0-9/_ .-]+$/.test(url)) {
+      return new NextResponse(null, { status: 404 });
     }
-    return new Response(new Uint8Array(story.image), { headers: {
-      "Content-Type": story.imageType,
-      "X-Content-Type-Options": "nosniff",
-      "Cache-Control": "private, no-store",
-    } });
+    return NextResponse.redirect(new URL(url, req.url), { headers: { "Cache-Control": "no-store" } });
   } catch {
-    return new Response(null, { status: 503 });
+    return new NextResponse(null, { status: 503 });
   }
 }

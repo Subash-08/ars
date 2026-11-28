@@ -4,6 +4,7 @@ import { Copy, useCopy } from "@/components/site-language";
 
 import Link from "next/link";
 import { ArrowUpRight, Clock3, MapPin, Phone } from "lucide-react";
+import { publicContactLinks } from "@/lib/public-contact";
 
 
 const explore = [
@@ -13,6 +14,7 @@ const explore = [
   ["EMI calculator", "/finance-offers#emi-calculator"],
   ["Ownership & service", "/ownership"],
   ["About ARS Motors", "/about"],
+  ["Contact Us", "/book-test-ride?inquiry=enquiry"],
 ];
 
 const branches = [
@@ -35,7 +37,7 @@ const branches = [
 ];
 
 const policies = [
-  ["Privacy", "/privacy"],
+  ["Privacy Policy", "/privacy"],
   ["Booking terms", "/booking-terms"],
   ["Offer terms", "/offer-terms"],
 ];
@@ -60,6 +62,7 @@ export function Footer() {
             <h2 className="text-sm font-bold"><Copy>{"Explore"}</Copy></h2>
             <ul className="mt-4 grid gap-3">
               {explore.map(([label, href]) => <li key={href}><Link href={href} className={textLink}><Copy>{label}</Copy></Link></li>)}
+              {publicContactLinks.map(([label, href]) => href && <li key={label}><a href={href} className={textLink}><Copy>{label}</Copy></a></li>)}
             </ul>
           </nav>
           <div className="sm:col-span-2 lg:col-span-1">

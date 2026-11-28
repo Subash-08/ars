@@ -3,6 +3,7 @@ import { Copy, useCopy } from "@/components/site-language";
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ImageOff, MapPin } from "lucide-react";
+import Image from "next/image";
 import { Reveal } from "./reveal";
 import type { CustomerStory } from "@/lib/story-types";
 import styles from "./customer-briefs.module.css";
@@ -12,7 +13,7 @@ function Avatar({ story }: { story: CustomerStory }) {
   return (
     <span className="flex size-[34px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-neutral-900 text-xs font-bold text-white">
       {story.imageUrl && !failed
-        ? <img src={story.imageUrl} alt="" width={44} height={44} loading="lazy" onError={() => setFailed(true)} className="size-full object-cover"/>
+        ? <Image src={story.imageUrl} alt="" width={44} height={44} onError={() => setFailed(true)} className="size-full object-cover"/>
         : story.customerName.split(" ").slice(0, 2).map(word => word[0]).join("")}
     </span>
   );
@@ -148,13 +149,11 @@ function DeliveryPhoto({ story }: { story: CustomerStory }) {
   return (
     <div className="absolute inset-0 grid place-items-center">
       {story.imageUrl && !failed ? (
-        <img
+        <Image
           src={story.imageUrl}
           alt={story.isDemo ? copy("Illustrated E-Luna showroom handover") : copy("Showroom handover for {name}").replace("{name}", story.customerName)}
-          width={800}
-          height={1000}
-          loading="lazy"
-          decoding="async"
+          fill
+          sizes="(max-width: 640px) 86vw, 350px"
           onError={() => setFailed(true)}
           className="absolute inset-0 size-full object-cover object-[center_42%] motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]"
         />

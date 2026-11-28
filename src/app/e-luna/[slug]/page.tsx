@@ -29,8 +29,8 @@ const modelDetails: Record<string, { studio: VariantType; headline: string; poin
   },
 };
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const product = await productBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const product = await productBySlug((await params).slug);
   if (!product) return {};
   const title = `${product.name} | ARS Motors Salem`;
   const url = `/e-luna/${product.slug}`;
@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function BikePage({ params }: { params: { slug: string } }) {
-  const product = await productBySlug(params.slug);
+export default async function BikePage({ params }: { params: Promise<{ slug: string }> }) {
+  const product = await productBySlug((await params).slug);
   if (!product) notFound();
   const details = modelDetails[product.slug];
   const spec = [

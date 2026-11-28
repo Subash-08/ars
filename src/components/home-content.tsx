@@ -6,8 +6,9 @@ import { useRouter } from "next/navigation";
 import { ArrowUpRight, MapPin, PlugZap } from "lucide-react";
 import { Hero } from "./hero";
 import { Reveal } from "./reveal";
-import { bookingUrl } from "@/lib/navigation";
-export function HomeHero() { const router = useRouter(); return <Hero lang="en" onBookTestRide={model => router.push(bookingUrl({ model }))} onExplore360={() => { document.getElementById("360-studio")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }} onLearnMore={() => router.push("/e-luna/kinetic-e-luna-pro-x3#specifications")} onCalculateSavings={() => router.push("/finance-offers#savings-calculator")}/>; }
+import { bookingUrl, sectionRoutes } from "@/lib/navigation";
+import type { CampaignBanner } from "@/lib/banners";
+export function HomeHero({ banners }: { banners: CampaignBanner[] }) { const router = useRouter(); return <Hero lang="en" banners={banners} onCampaign={href => router.push(sectionRoutes[href.slice(1)] || href)} onBookTestRide={model => router.push(bookingUrl({ model }))} onExplore360={() => { document.getElementById("360-studio")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }} onLearnMore={() => router.push("/e-luna/kinetic-e-luna-pro-x3#specifications")} onCalculateSavings={() => router.push("/finance-offers#savings-calculator")}/>; }
 export function HomeBenefits() {
   const details = [
     {
