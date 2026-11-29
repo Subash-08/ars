@@ -5,7 +5,6 @@ import { Copy, useCopy, useSiteLanguage } from "@/components/site-language";
 import React, { useState } from "react";
 import type { Language } from "@/lib/translations";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
 import { MegaMenu } from "./mega-menu";
 
 
@@ -54,7 +53,7 @@ export function Navbar({
             </nav>
           </div>
 
-          {/* Ownership, location and language controls */}
+          {/* Ownership and language controls */}
           <div className="flex items-center gap-1.5 min-[380px]:gap-2 sm:gap-4 lg:gap-6 text-xs font-semibold text-neutral-700">
             <Link href="/finance-offers" className="hidden lg:flex items-center hover:text-black transition-colors">
               <Copy>{"Finance & offers"}</Copy>
@@ -62,19 +61,6 @@ export function Navbar({
             <Link href="/ownership" className="hidden sm:flex items-center hover:text-black transition-colors">
               <Copy>{"Ownership & service"}</Copy>
             </Link>
-
-            {/* Location */}
-            <div className="relative">
-              <button
-                aria-label={translate("Locate Showrooms")}
-                onClick={() => onNavigate("showrooms")}
-                className="flex items-center gap-1.5 text-xs font-semibold text-neutral-800 bg-white hover:bg-neutral-50 border border-neutral-300 px-2.5 min-[380px]:px-3.5 py-1.5 rounded-full transition-colors shadow-2xs"
-              >
-                <span className="sr-only min-[380px]:not-sr-only"><Copy>{"Salem"}</Copy></span>
-                <MapPin className="w-3 h-3 text-neutral-600" />
-              </button>
-
-            </div>
 
             <div className="relative" onKeyDown={event => {
               if (event.key === "Escape" && showTamilNotice) {
