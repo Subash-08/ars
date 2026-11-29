@@ -3,8 +3,9 @@ import { Copy, useCopy, useSiteLanguage } from "@/components/site-language";
 
 
 import React, { useState } from "react";
-import { translations, Language } from "@/lib/translations";
-import { MapPin, ChevronDown } from "lucide-react";
+import type { Language } from "@/lib/translations";
+import Link from "next/link";
+import { MapPin } from "lucide-react";
 import { MegaMenu } from "./mega-menu";
 
 
@@ -18,13 +19,9 @@ interface NavbarProps {
 
 export function Navbar({
   lang,
-  onToggleLang,
-  onOpenCallback,
-  onOpenBooking,
   onNavigate,
 }: NavbarProps) {
   const translate = useCopy();
-  const t = translations[lang];
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const [showTamilNotice, setShowTamilNotice] = useState(false);
   const { language, selectLanguage } = useSiteLanguage();
@@ -35,7 +32,7 @@ export function Navbar({
     <>
       <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-neutral-100 transition-all text-neutral-900 h-16 sm:h-18">
         <div className="max-w-7xl mx-auto px-2 min-[380px]:px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
-          {/* Left: Pure Ather Brand & Vehicle Links */}
+          {/* Brand and primary navigation */}
           <div className="flex items-center space-x-8 lg:space-x-12">
             <a
               href="/"
@@ -46,55 +43,30 @@ export function Navbar({
               </span>
             </a>
 
-            {/* Model Links matching Ather: Konarc [New] | Rizta | Ather 450 */}
-            <nav className="hidden md:flex items-center space-x-6 lg:space-x-8 text-xs font-semibold text-neutral-800">
-              <button
-                onClick={() => onNavigate("/e-luna/kinetic-e-luna-pro-x3")}
-                className="hover:text-black flex items-center space-x-1.5 transition-colors font-bold"
-              >
-                <span>PRO X3</span>
-                <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#1b2533] text-white font-extrabold uppercase">
-                  <Copy>{"New"}</Copy>
-                </span>
-              </button>
-              <button
-                onClick={() => onNavigate("/e-luna/e-luna-commercial-cargo")}
-                className="hover:text-black transition-colors"
-              >
-                <Copy>{"Cargo"}</Copy>
-              </button>
-              <button
-                onClick={() => onNavigate("/e-luna/e-luna-city-commuter")}
-                className="hover:text-black transition-colors"
-              >
-                <Copy>{"City Commuter"}</Copy>
-              </button>
+            <nav aria-label={translate("Main navigation")} className="hidden xl:flex items-center space-x-6 lg:space-x-8 text-xs font-semibold text-neutral-800">
+              {([
+                ["Explore E-Luna", "/e-luna"],
+                ["About Us", "/about"],
+                ["Book a Test Ride", "/book-test-ride"],
+              ] as const).map(([label, href]) => (
+                <Link key={href} href={href} className="hover:text-black transition-colors"><Copy>{label}</Copy></Link>
+              ))}
             </nav>
           </div>
 
-          {/* Right Action Stack matching Ather Reference exactly */}
+          {/* Ownership, location and language controls */}
           <div className="flex items-center gap-1.5 min-[380px]:gap-2 sm:gap-4 lg:gap-6 text-xs font-semibold text-neutral-700">
-            {/* Showrooms Dropdown */}
-            <button
-              onClick={() => onNavigate("showrooms")}
-              className="hidden lg:flex items-center space-x-1 hover:text-black transition-colors"
-            >
-              <span><Copy>{"Salem Showrooms"}</Copy></span>
-              <ChevronDown className="w-3.5 h-3.5 text-neutral-400" />
-            </button>
-
-            {/* Ecosystem Dropdown */}
-            <button
-              onClick={() => setIsMegaMenuOpen(true)}
-              className="hidden sm:flex items-center space-x-1 hover:text-black transition-colors"
-            >
-              <span><Copy>{"Ecosystem"}</Copy></span>
-              <ChevronDown className="w-3.5 h-3.5 text-neutral-400" />
-            </button>
+            <Link href="/finance-offers" className="hidden lg:flex items-center hover:text-black transition-colors">
+              <Copy>{"Finance & offers"}</Copy>
+            </Link>
+            <Link href="/ownership" className="hidden sm:flex items-center hover:text-black transition-colors">
+              <Copy>{"Ownership & service"}</Copy>
+            </Link>
 
             {/* Location */}
             <div className="relative">
               <button
+                aria-label={translate("Locate Showrooms")}
                 onClick={() => onNavigate("showrooms")}
                 className="flex items-center gap-1.5 text-xs font-semibold text-neutral-800 bg-white hover:bg-neutral-50 border border-neutral-300 px-2.5 min-[380px]:px-3.5 py-1.5 rounded-full transition-colors shadow-2xs"
               >
@@ -140,10 +112,14 @@ export function Navbar({
               </div>
             </div>
 
-            {/* Minimalist 2-Bar Hamburger Menu Button matching Ather */}
+            {/* Full navigation drawer */}
             <button
               onClick={() => setIsMegaMenuOpen(true)}
               className="w-9 h-9 rounded-xl border border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50 transition-colors flex flex-col justify-center items-center space-y-1.5 p-2"
+              aria-label={translate("Open Navigation Menu")}
+              aria-expanded={isMegaMenuOpen}
+              aria-controls="site-navigation-drawer"
+              onFocus={() => setShowTamilNotice(false)}
               title={translate("Open Navigation Menu")}
             >
               <span className="w-4 h-[2px] bg-neutral-900 rounded-full" />

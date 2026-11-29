@@ -11,19 +11,18 @@ import { X } from "lucide-react";
 const menuGroups = [
   ["Explore vehicles", [
     ["Explore All Models", "/e-luna"], ["Compare Specifications", "/e-luna#specs-matrix"],
-    ["Book a Test Ride", "/book-test-ride"], ["Locate Showrooms", "/showrooms"],
+    ["Book a Test Ride", "/book-test-ride"],
   ]],
   ["Customer support", [
-    ["Service Enquiries", "/ownership#service"], ["Warranty & Support", "/ownership#warranty"],
-    ["Home Charging Guide", "/ownership#charging-guide"], ["Ownership FAQs", "/ownership#faq-section"],
+    ["Ownership & service", "/ownership"], ["Locate Showrooms", "/showrooms"],
+    ["Contact Us", "/book-test-ride?inquiry=enquiry"],
   ]],
   ["Tools & services", [
-    ["EMI Calculator", "/finance-offers#emi-calculator"], ["Fuel Savings Calculator", "/finance-offers#savings-calculator"],
-    ["Exchange Valuation", "/finance-offers#exchange-estimator"], ["Finance Enquiries", "/book-test-ride?inquiry=finance"],
+    ["Finance & offers", "/finance-offers"], ["EMI Calculator", "/finance-offers#emi-calculator"],
+    ["Fuel Savings Calculator", "/finance-offers#savings-calculator"],
   ]],
   ["About ARS Motors", [
-    ["About Us", "/about"], ["Salem Showrooms", "/showrooms"], ["Exclusive Offers", "/finance-offers#offers"],
-    ["Contact Us", "/book-test-ride?inquiry=enquiry"],
+    ["About Us", "/about"], ["Customer delivery stories", "/#customer-stories"],
   ]],
 ] as const;
 
@@ -45,7 +44,7 @@ export function MegaMenu({ isOpen, onClose, onNavigate }: MegaMenuProps) {
   };
 
   return (
-    <Dialog title={translate("Site navigation")} onClose={onClose}><div className="fixed inset-0 z-50 bg-[#0c0e12]/95 backdrop-blur-2xl text-white overflow-y-auto animate-fadeIn">
+    <Dialog title={translate("Site navigation")} onClose={onClose}><div id="site-navigation-drawer" className="fixed inset-0 z-50 bg-[#0c0e12]/95 backdrop-blur-2xl text-white overflow-y-auto animate-fadeIn">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 min-h-screen flex flex-col justify-between">
         {/* Top Header Bar matching Screenshot 3 */}
         <div className="flex items-center justify-between pb-6 border-b border-white/[0.08]">
@@ -60,30 +59,7 @@ export function MegaMenu({ isOpen, onClose, onNavigate }: MegaMenuProps) {
               </span>
             </div>
 
-            {/* Quick Model Links in Header */}
-            <div className="hidden md:flex items-center space-x-4 text-xs font-bold text-slate-300">
-              <button
-                onClick={() => handleLinkClick("/e-luna/kinetic-e-luna-pro-x3")}
-                className="hover:text-white flex items-center space-x-1"
-              >
-                <span>E-Luna PRO X3</span>
-                <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-sky-500 text-black font-extrabold">
-                  <Copy>{"New"}</Copy>
-                </span>
-              </button>
-              <button
-                onClick={() => handleLinkClick("/e-luna/e-luna-commercial-cargo")}
-                className="hover:text-white"
-              >
-                <Copy>{"Commercial Cargo"}</Copy>
-              </button>
-              <button
-                onClick={() => handleLinkClick("/e-luna/e-luna-city-commuter")}
-                className="hover:text-white"
-              >
-                <Copy>{"City Commuter"}</Copy>
-              </button>
-            </div>
+
           </div>
 
           <div className="flex items-center space-x-4">
