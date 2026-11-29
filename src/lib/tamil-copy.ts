@@ -1,4 +1,12 @@
 export const tamilCopy: Readonly<Record<string, string>> = {
+  "carousel": "மாடல் காட்சித் தொகுப்பு",
+  "Choose a model": "மாடலைத் தேர்வுசெய்யுங்கள்",
+  "Browse models": "மாடல்களைப் பாருங்கள்",
+  "Previous model": "முந்தைய மாடல்",
+  "Next model": "அடுத்த மாடல்",
+  "Pause model slideshow": "மாடல் காட்சியை நிறுத்துங்கள்",
+  "Resume model slideshow": "மாடல் காட்சியைத் தொடருங்கள்",
+  "Listed specifications. Confirm the exact variant and configuration with the showroom.": "இவை பட்டியலிட்ட விவரங்கள். சரியான மாடல் மற்றும் வாகன அமைப்பை விற்பனை நிலையத்தில் உறுதிசெய்யுங்கள்.",
   "Salem": "சேலம்",
   "New": "புதியது",
   "Cargo": "சரக்கு",
