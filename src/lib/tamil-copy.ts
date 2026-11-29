@@ -1,4 +1,11 @@
 export const tamilCopy: Readonly<Record<string, string>> = {
+  "A local start.": "உள்ளூரில் ஒரு தொடக்கம்.",
+  "An electric future.": "மின்சாரத்தில் ஓர் எதிர்காலம்.",
+  "Start with your everyday.": "உங்கள் அன்றாடத் தேவைகளில் தொடங்குவோம்.",
+  "Tell us about your commute, your deliveries, or your first electric ride. We’ll help you explore the options in person.": "உங்கள் அன்றாடப் பயணம், சரக்கு விநியோகம் அல்லது முதல் மின்சார வாகனம் பற்றி எங்களிடம் பேசுங்கள். பொருத்தமான மாடல்களை நேரில் அறிய உதவுகிறோம்.",
+  "Get to know ARS Motors": "ARS Motors பற்றி அறியுங்கள்",
+  "Your next chapter starts here.": "உங்கள் அடுத்த பயணம் இங்கே தொடங்குகிறது.",
+  "Meet us in Salem": "சேலத்தில் எங்களைச் சந்தியுங்கள்",
   "carousel": "மாடல் காட்சித் தொகுப்பு",
   "Choose a model": "மாடலைத் தேர்வுசெய்யுங்கள்",
   "Browse models": "மாடல்களைப் பாருங்கள்",
