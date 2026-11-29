@@ -1,4 +1,9 @@
 export const tamilCopy: Readonly<Record<string, string>> = {
+  "Rooted in Salem. Ready for your everyday.": "சேலத்தில் உங்களுக்காக. அன்றாடப் பயணத்திற்குத் துணையாக.",
+  "Your electric journey. A local team.": "உங்கள் மின்சாரப் பயணத்திற்கு உள்ளூர் துணை.",
+  "We’re ARS Motors, your Kinetic Green E-Luna dealership in Salem. From your daily commute to your business deliveries, we help you find a ride that fits your day.": "நாங்கள் ARS Motors, சேலத்தில் உங்கள் Kinetic Green E-Luna விற்பனை நிலையம். அன்றாடப் பயணம் முதல் வணிக விநியோகம் வரை, உங்கள் தேவைக்குப் பொருத்தமான வாகனத்தைத் தேர்ந்தெடுக்க உதவுகிறோம்.",
+  "Visit us at Seelanaickenpatti or Madathur to explore the bikes, request a test ride and talk through charging, ownership and service.": "வாகனங்களைப் பார்க்கவும், சோதனை ஓட்டம் கோரவும், சார்ஜ் மற்றும் பராமரிப்பு பற்றி அறியவும் சீலநாயக்கன்பட்டி அல்லது மடத்தூரில் எங்களைச் சந்தியுங்கள்.",
+  "Local advice. A real conversation. Your next step, together.": "உள்ளூர் வழிகாட்டுதல். நேரடியான உரையாடல். உங்கள் அடுத்த படியில் உடனிருக்கிறோம்.",
   "A local start.": "உள்ளூரில் ஒரு தொடக்கம்.",
   "An electric future.": "மின்சாரத்தில் ஓர் எதிர்காலம்.",
   "Start with your everyday.": "உங்கள் அன்றாடத் தேவைகளில் தொடங்குவோம்.",
