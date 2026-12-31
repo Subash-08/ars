@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import styles from "../admin.module.css";
 
-export function LoginForm({ stories }: { stories: boolean }) {
+export function LoginForm({ destination }: { destination: "/admin" | "/admin?section=stories" | "/admin/workspace" }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -15,7 +15,7 @@ export function LoginForm({ stories }: { stories: boolean }) {
     setMessage("");
     setBusy(true);
     const data = new FormData(event.currentTarget);
-    const redirectTo = stories ? "/admin?section=stories" : "/admin";
+    const redirectTo = destination;
     try {
       const result = await signIn("credentials", {
         username: String(data.get("username") || "admin"),

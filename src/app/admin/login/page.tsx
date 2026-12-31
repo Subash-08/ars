@@ -7,9 +7,14 @@ import styles from "../admin.module.css";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminLoginPage({ searchParams }: { searchParams: Promise<{ section?: string; expired?: string }> }) {
+export default async function AdminLoginPage({ searchParams }: { searchParams: Promise<{ section?: string; expired?: string; callbackUrl?: string }> }) {
   const query = await searchParams;
-  if (await currentAdmin()) redirect(query.section === "stories" ? "/admin?section=stories" : "/admin");
+  let workspace = false;
+  try {
+    if (query.callbackUrl) workspace = new URL(query.callbackUrl, "https://arsmotors.in").pathname === "/admin/workspace";
+  } catch { /* An invalid callback uses the default admin destination. */ }
+  const destination = workspace ? "/admin/workspace" : query.section === "stories" ? "/admin?section=stories" : "/admin";
+  if (await currentAdmin()) redirect(destination);
   return <main className={styles.login}>
     <div className={styles.loginCard}>
       <div className={styles.loginMark}><Zap size={24} aria-hidden="true"/></div>
@@ -17,7 +22,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
       <h1>Admin sign-in</h1>
       <p className={styles.muted}>Access dealership enquiries and website content.</p>
       {query.expired && <p role="status" className={styles.notice}>Your session ended. Sign in to continue.</p>}
-      <LoginForm stories={query.section === "stories"}/>
+      <LoginForm destination={destination}/>
       <Link href="/" className={styles.backLink}><ArrowLeft size={16} aria-hidden="true"/> Back to website</Link>
     </div>
   </main>;

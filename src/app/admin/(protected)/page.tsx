@@ -69,14 +69,16 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const user = await currentAdmin();
   if (!user) redirect("/admin/login?expired=1");
   const query = await searchParams;
+  if (!query.section) redirect("/admin/workspace");
   const section = sections.find(item => item.id === query.section) ?? sections[0];
   return <div className={styles.shell}>
     <aside className={styles.sidebar}>
       <div className={styles.identity}><span aria-hidden="true"><Zap size={20}/></span><div><strong>ARS Motors</strong><small>Salem dealership</small></div></div>
       <nav aria-label="Admin navigation" className={styles.nav}>
-        {sections.map(item => <Link key={item.id} href={item.id === "leads" ? "/admin" : `/admin?section=${item.id}`}
+        {sections.map(item => <Link key={item.id} href={`/admin?section=${item.id}`}
           aria-current={section.id === item.id ? "page" : undefined}><item.icon size={17} aria-hidden="true"/>{item.title}</Link>)}
       </nav>
+      <Link href="/admin/workspace" className={styles.siteLink}>Preview dealership workspace <MoveUpRight size={15} aria-hidden="true"/></Link>
       <Link href="/" className={styles.siteLink}>View website <MoveUpRight size={15} aria-hidden="true"/></Link>
     </aside>
     <main className={styles.workspace} id="admin-workspace">
