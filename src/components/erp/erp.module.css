@@ -17,7 +17,7 @@
 .workspace :where(a, button, input, select, textarea):focus-visible { outline: 2px solid #2a713e; outline-offset: 3px; }
 .skip { position: fixed; top: 8px; left: 8px; z-index: 50; padding: .7rem; background: white; transform: translateY(-150%); }
 .skip:focus { transform: none; }
-.sidebar { position: sticky; top: 0; height: 100dvh; padding: 25px 16px 16px; background: #192f26; color: white; display: flex; flex-direction: column; min-width: 0; }
+.sidebar { position: sticky; top: 0; height: 100dvh; padding: 12px 16px 16px; background: #192f26; color: white; display: flex; flex-direction: column; min-width: 0; }
 .brand { display: flex; align-items: center; gap: 11px; padding: 0 9px 23px; line-height: 1.1; }
 .brandIcon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; color: #122a1b; background: #b8eeaa; flex: none; }
 .brand strong { display: block; font-size: 19px; font-weight: 750; letter-spacing: -.02em; }
@@ -32,7 +32,7 @@
 .navLink small { margin-left: auto; min-width: 20px; padding: 1px 4px; border-radius: 5px; text-align: center; background: #486154; color: white; font-size: 11px; }
 .liveLink { display: flex; gap: 8px; align-items: center; padding: 10px; color: #d4e4d9; border-top: 1px solid #496154; font-size: 13px; }
 .body { min-width: 0; }
-.topbar { position: sticky; top: 0; z-index: 5; min-height: 65px; background: #fff; border-bottom: 1px solid var(--line); padding: 8px clamp(16px, 3vw, 40px); display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.topbar { position: sticky; top: 0; z-index: 5; min-height: 65px; background: #fff; border-bottom: 1px solid var(--line); padding: 8px clamp(16px, 1.5vw, 28px); display: flex; gap: 12px; align-items: center; justify-content: space-between; }
 .location, .topActions, .profile { display: flex; align-items: center; gap: 10px; }
 .location { font-weight: 650; font-size: 14px; }
 .locationDot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: #3a8a4b; box-shadow: 0 0 0 4px #e5f1e5; }
@@ -44,7 +44,7 @@
 .profile label span { color: var(--muted); font-size: 10px; }
 .profile select { background: transparent; max-width: 145px; font-weight: 700; }
 .avatar { width: 35px; height: 35px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #d8edda; color: #214d30; font-weight: 750; font-size: 16px; }
-.main { padding: 24px clamp(16px, 3vw, 40px) 40px; max-width: 1540px; margin-inline: auto; outline: none; }
+.main { padding: 22px clamp(16px, 1.5vw, 28px) 32px; max-width: none; width:100%; margin-inline: 0; outline: none; }
 .crumb { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; margin-bottom: 22px; }
 .crumb a:hover { text-decoration: underline; }
 .preview { margin-left: auto; border: 1px solid #c8d9ca; color: #2b5a38; background: #e9f2e7; padding: 4px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; white-space: nowrap; }
@@ -234,3 +234,16 @@ table.table { display: table; }
 }
 
 .previewActions { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; font-size:13px; font-weight:650; }
+
+.brand { flex-direction:row; align-items:center; justify-content:flex-start; gap:0; padding:5px 10px; margin-bottom:10px; background:#e4f2df; border:1px solid #b9d5ad; border-radius:9px; }
+.brandLogo { width:90px; max-width:100%; height:48px; padding:0; background:transparent; display:block; }
+.brandLogo img { width:100%; height:100%; object-fit:contain; }
+.brand small { margin-top:0; font-size:11px; }
+@media(min-width:1800px) { .main { padding-inline:28px; } }
+
+.brand small { color:#31583a; }
+.signOut { padding:8px 10px 0; }
+.signOut button { width:100%; justify-content:flex-start; gap:9px; background:transparent; color:#f1f6f2; border:1px solid #64806e; transition:background-color .15s ease,color .15s ease,border-color .15s ease; }
+.signOut button:hover { background:#fbe6e3; color:#8c2922; border-color:#e6b7af; }
+.signOut button:active { background:#f4d2cc; color:#702018; }
+.signOut button:focus-visible { outline:2px solid #c2ebba; outline-offset:3px; }

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import { SignOut } from "@/app/admin/admin-controls";
 import { usePathname, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Bell, Bike, BookOpen, CalendarClock, ChevronRight, CircleHelp, ClipboardList, Gauge, LayoutDashboard, Menu, Package, ReceiptText, Search, Settings2, ShieldCheck, Users, Wallet, Wrench, X, Zap } from "lucide-react";
@@ -136,7 +138,7 @@ export function ErpWorkspace({ name, base = "/admin/workspace", isLocalPreview =
     <a href="#erp-main" className={styles.skip}>Skip to workspace</a>
     {menuOpen && <button className={styles.scrim} aria-label="Dismiss workspace menu" tabIndex={-1} onClick={() => setMenuOpen(false)}/>}
     <aside className={styles.sidebar} data-open={menuOpen} aria-label="Workspace navigation">
-      <Link className={styles.brand} href={base} onClick={() => setMenuOpen(false)}><span className={styles.brandIcon}><Zap size={21} aria-hidden="true"/></span><span><strong>ARS Motors</strong><small>Dealership workspace</small></span></Link>
+      <Link className={styles.brand} href={base} onClick={() => setMenuOpen(false)}><span className={styles.brandLogo}><Image src="/assets/logo/ars-workspace.png" width={600} height={400} alt="ARS Motors" priority sizes="170px"/></span></Link>
       <button className={styles.drawerClose} ref={closeNavigation} type="button" aria-label="Close navigation" onClick={() => setMenuOpen(false)}><X size={20}/></button>
       <nav className={styles.nav}>
         {navigation.map(group => {
@@ -145,6 +147,7 @@ export function ErpWorkspace({ name, base = "/admin/workspace", isLocalPreview =
         })}
       </nav>
       <Link className={styles.liveLink} href={isLocalPreview ? "/" : "/admin?section=leads"}><ArrowLeft size={15} aria-hidden="true"/>{isLocalPreview ? "Public website" : "Live content tools"}</Link>
+      {!isLocalPreview && <div className={styles.signOut}><SignOut/></div>}
     </aside>
     <div className={styles.body} inert={menuOpen}>
       <header className={styles.topbar}>

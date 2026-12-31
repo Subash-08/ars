@@ -1,12 +1,11 @@
 import { currentAdmin } from "@/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { Zap, ArrowLeft } from "lucide-react";
+import Image from "next/image";
+import { X, ArrowLeft } from "lucide-react";
 import { LoginForm } from "./login-form";
-import styles from "../admin.module.css";
-
+import styles from "./login.module.css";
 export const dynamic = "force-dynamic";
-
 export default async function AdminLoginPage({ searchParams }: { searchParams: Promise<{ section?: string; expired?: string; callbackUrl?: string }> }) {
   const query = await searchParams;
   let workspace = false;
@@ -15,15 +14,18 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
   } catch { /* An invalid callback uses the default admin destination. */ }
   const destination = workspace ? "/admin/workspace" : query.section === "stories" ? "/admin?section=stories" : "/admin";
   if (await currentAdmin()) redirect(destination);
-  return <main className={styles.login}>
-    <div className={styles.loginCard}>
-      <div className={styles.loginMark}><Zap size={24} aria-hidden="true"/></div>
-      <p className={styles.loginBrand}>ARS Motors Salem</p>
-      <h1>Admin sign-in</h1>
-      <p className={styles.muted}>Access dealership enquiries and website content.</p>
-      {query.expired && <p role="status" className={styles.notice}>Your session ended. Sign in to continue.</p>}
-      <LoginForm destination={destination}/>
-      <Link href="/" className={styles.backLink}><ArrowLeft size={16} aria-hidden="true"/> Back to website</Link>
-    </div>
+  return <main className={styles.page}>
+    <section className={styles.card} aria-labelledby="login-title">
+      <Link href="/" className={styles.close} aria-label="Close sign-in and return to website"><X size={19}/></Link>
+      <div className={styles.visual} aria-hidden="true"><Image src="/assets/bikes/showcase-commuter.webp" alt="" width={1536} height={1024} sizes="(max-width:560px) 1px, 480px" priority className={styles.bike}/></div>
+      <div className={styles.content}>
+        <Image src="/assets/logo/ars-workspace.png" alt="ARS Motors" width={600} height={400} priority className={styles.logo}/>
+        <h1 id="login-title">Login your Account</h1>
+        <p className={styles.intro}>Sign in to manage ARS Motors Salem enquiries, vehicles, offers, and delivery stories.</p>
+        {query.expired && <p role="status" className={styles.notice}>Your session ended. Sign in to continue.</p>}
+        <LoginForm destination={destination}/>
+        <div className={styles.footer}><Link href="/"><ArrowLeft size={13} aria-hidden="true"/>Back to ARS Motors website</Link><span>Salem Dealership</span></div>
+      </div>
+    </section>
   </main>;
 }
